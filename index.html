@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuridə ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#080609;color:white;
+  font-family:Georgia,serif;
+  min-height:100vh;overflow:hidden;
+}
+.scene{
+  display:none;min-height:100vh;
+  padding:35px 22px;
+  text-align:center;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.scene.active{display:flex;animation:appear 1s ease}
+@keyframes appear{
+  from{opacity:0;transform:scale(.96)}
+  to{opacity:1;transform:scale(1)}
+}
+h1{
+  font-size:clamp(32px,9vw,55px);
+  color:#ff477e;
+  text-shadow:0 0 20px #ff174f;
+  margin-bottom:22px;
+}
+p{
+  font-size:19px;line-height:1.8;
+  color:#f3dce5;max-width:500px;
+}
+button{
+  margin-top:35px;padding:15px 35px;
+  border:1px solid #ff477e;
+  background:linear-gradient(135deg,#a90042,#ff477e);
+  color:white;border-radius:30px;
+  font-size:16px;cursor:pointer;
+  box-shadow:0 0 25px #ff174f66;
+}
+button:active{transform:scale(.95)}
+.heart{
+  font-size:100px;
+  filter:drop-shadow(0 0 25px #ff174f);
+  animation:beat 1.3s infinite;
+  margin-bottom:25px;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.18)}
+}
+.particles{
+  position:absolute;inset:0;pointer-events:none;
+}
+.particles span{
+  position:absolute;bottom:-30px;
+  color:#ff477e;opacity:.7;
+  animation:float 8s linear infinite;
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.heartWords{
+  width:290px;height:260px;
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 18s linear infinite;
+  position:relative;
+}
+.heartWords span{
+  position:absolute;
+  color:#ff8eae;font-size:12px;
+  text-shadow:0 0 8px #ff174f;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars{
+  font-size:38px;letter-spacing:12px;
+  color:#ffd5e2;text-shadow:0 0 20px #ff477e;
+  margin:25px 0;
+}
+.infinity{
+  font-size:140px;color:#ff477e;
+  text-shadow:0 0 30px #ff174f;
+  animation:beat 2s infinite;
+}
+.progress{
+  position:fixed;top:0;left:0;
+  height:3px;background:#ff477e;
+  transition:width .5s;z-index:10;
+}
+.small{font-size:14px;color:#c9a6b3;margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="scene active">
+  <div class="particles" id="particles"></div>
+  <div class="heart">♥</div>
+  <p>Bu kiçik dünyanı sənin üçün hazırladım...</p>
+  <h1>Nuridə</h1>
+  <p>Burada hər şey sənə aiddir.</p>
+  <button onclick="next()">Sürprizi aç ♥</button>
+</div>
+
+<div class="scene">
+  <h1>100 dildə...</h1>
+  <div class="heartWords" id="heartWords"></div>
+  <p>Fərqli dillər, fərqli sözlər...<br>Amma hamısının mənası birdir.</p>
+  <button onclick="next()">Davam et</button>
+</div>
+
+<div class="scene">
+  <h1>Mənim kainatım</h1>
+  <div class="stars">✦　⋆　✧</div>
+  <p>Bu qədər ulduzun içində belə, mənim üçün ən parlaq olan sənsən.</p>
+  <div class="stars">✧　⋆　✦</div>
+  <button onclick="next()">Davam et</button>
+</div>
+
+<div class="scene">
+  <h1>Sənə bir sözüm var...</h1>
+  <p id="letter"></p>
+  <button onclick="next()">Məktubu oxudum</button>
+</div>
+
+<div class="scene">
+  <h1>Sonu olmayan...</h1>
+  <div class="infinity">∞</div>
+  <p>Bəzi hisslərin başlanğıcı olur, amma sonu olmur.</p>
+  <button onclick="next()">Davam et</button>
+</div>
+
+<div class="scene">
+  <h1>Birlikdə...</h1>
+  <div class="heart">♥</div>
+  <p>Hələ qarşıda yaşanacaq çox gözəl anlarımız, xatirələrimiz və gülüşlərimiz var.</p>
+  <button onclick="next()">Sonuncu sürpriz</button>
+</div>
+
+<div class="scene">
+  <div class="heart">♥</div>
+  <h1>Nuridə...</h1>
+  <p>Sənə demək istədiyim ən gözəl söz budur:</p>
+  <h1 style="margin-top:25px">Səni sevirəm.</h1>
+  <p>Bu balaca dünyanın ən gözəl səbəbi sənsən.</p>
+  <p class="small">Bu hekayə burada bitmir...</p>
+</div>
+
+<script>
+let current=0;
+const scenes=document.querySelectorAll(".scene");
+
+function next(){
+  if(current>=scenes.length-1)return;
+  scenes[current].classList.remove("active");
+  current++;
+  scenes[current].classList.add("active");
+  document.getElementById("progress").style.width=
+    ((current+1)/scenes.length*100)+"%";
+  if(current===3)typeLetter();
+}
+
+document.getElementById("progress").style.width=
+  (100/scenes.length)+"%";
+
+const words=[
+"Səni sevirəm","I love you","Je t’aime",
+"Te amo","Ich liebe dich","Ti amo",
+"愛してる","사랑해","Я тебя люблю",
+"أحبك","Eu te amo","Kocham cię",
+"Te iubesc","Szeretlek","Mahal kita"
+];
+
+const heart=document.getElementById("heartWords");
+words.forEach((word,i)=>{
+  const span=document.createElement("span");
+  const angle=(i/words.length)*Math.PI*2;
+  span.textContent=word;
+  span.style.left=(145+115*Math.cos(angle)-30)+"px";
+  span.style.top=(130+105*Math.sin(angle))+"px";
+  heart.appendChild(span);
+});
+
+const letterText=
+"Nuridə, bəlkə bu sözləri sənə hər gün deyə bilmirəm. Amma bilməyini istəyirəm ki, həyatımda olmağın mənim üçün çox dəyərlidir. Sənin gülüşün, səsin və varlığın mənə xoşbəxtlik verir. Yaxşı ki, varsan...";
+
+let typed=false;
+function typeLetter(){
+  if(typed)return;
+  typed=true;
+  let i=0;
+  const el=document.getElementById("letter");
+  const timer=setInterval(()=>{
+    el.textContent+=letterText[i];
+    i++;
+    if(i>=letterText.length)clearInterval(timer);
+  },45);
+}
+
+for(let i=0;i<22;i++){
+  const s=document.createElement("span");
+  s.textContent="♥";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*8+"s";
+  s.style.fontSize=(10+Math.random()*18)+"px";
+  document.getElementById("particles").appendChild(s);
+}
+</script>
+
+</body>
+</html>
