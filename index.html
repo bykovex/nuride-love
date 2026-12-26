@@ -97,6 +97,64 @@ button:active{
   margin-bottom:25px;
 }
 
+.magicHeart{
+  font-size:150px;
+  position:relative;
+  color:#ff174f;
+  margin-bottom:35px;
+  filter:
+    drop-shadow(0 0 15px #ff174f)
+    drop-shadow(0 0 35px #ff174f)
+    drop-shadow(0 0 65px #ff0055);
+  animation:magicPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes magicPulse{
+  0%,100%{
+    transform:scale(1);
+    filter:drop-shadow(0 0 15px #ff174f)
+           drop-shadow(0 0 35px #ff174f);
+  }
+  50%{
+    transform:scale(1.25);
+    filter:drop-shadow(0 0 25px #ff174f)
+           drop-shadow(0 0 70px #ff0055);
+  }
+}
+
+.magicHeart::before,
+.magicHeart::after{
+  content:"♥";
+  position:absolute;
+  color:#ff6b96;
+  font-size:35px;
+  text-shadow:0 0 15px #ff174f,0 0 30px #ff174f;
+  animation:miniHeartFloat 3s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.magicHeart::before{
+  top:-25px;
+  left:-45px;
+}
+
+.magicHeart::after{
+  bottom:-15px;
+  right:-45px;
+  animation-delay:1.5s;
+}
+
+@keyframes miniHeartFloat{
+  0%,100%{
+    transform:translateY(0) scale(.7) rotate(-15deg);
+    opacity:.4;
+  }
+  50%{
+    transform:translateY(-35px) scale(1.2) rotate(15deg);
+    opacity:1;
+  }
+}  
+
 @keyframes luxuryBeat{
   0%,100%{
     transform:scale(1);
@@ -184,7 +242,7 @@ button:active{
 
 <div class="scene active">
   <div class="particles" id="particles"></div>
-  <div class="heart">♥</div>
+  <div class="heart magicHeart">♥</div>
   <p>Bu kiçik dünyanı sənin üçün hazırladım...</p>
   <h1>Nuridə</h1>
   <p>Burada hər şey sənə aiddir.</p>
