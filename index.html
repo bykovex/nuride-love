@@ -189,27 +189,37 @@ button:active{
     opacity:0;
   }
 }
-.heartWords{
+
+ .heartWords{
   width:320px;
   height:290px;
   position:relative;
-  animation:spin 18s linear infinite;
+  transform-style:preserve-3d;
+  animation:spin 14s linear infinite;
   filter:drop-shadow(0 0 12px #ff174f);
-}
+} 
 
 .heartWords span{
   position:absolute;
-  color:#ff9bb8;
-  font-size:10px;
+  color:#ffb0c8;
+  font-size:8px;
   font-weight:bold;
   white-space:nowrap;
   transform:translate(-50%,-50%);
-  text-shadow:0 0 8px #ff174f,0 0 18px #ff174f;
-  animation:counterSpin 18s linear infinite;
+  text-shadow:
+    0 0 6px #ff174f,
+    0 0 14px #ff174f,
+    0 0 22px #b00042;
+  letter-spacing:.1px;
 }
 
 @keyframes spin{
-  to{transform:rotate(360deg)}
+  from{
+    transform:perspective(900px) rotateY(0deg);
+  }
+  to{
+    transform:perspective(900px) rotateY(360deg);
+  }
 }
 
 @keyframes counterSpin{
@@ -365,23 +375,52 @@ const words = [
 "愛","사랑","Aşk","Sevgi","My love"
 ];
 
+ const extraWords = [
+"Te dua","Të dua","Ես քեզ սիրում եմ","მიყვარხარ","دوستت دارم",
+"Ez te hez dikim","زه تا سره مینه لرم","میں تم سے محبت کرتا ہوں","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","હું તને પ્રેમ કરું છું",
+"मी तुझ्यावर प्रेम करतो","म तिमीलाई माया गर्छु","මම ඔයාට ආදරෙයි","நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను",
+"ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","ฉันรักคุณ","ຂ້ອຍຮັກເຈົ້າ","ខ្ញុំស្រឡាញ់អ្នក",
+"မင်းကိုချစ်တယ်","Anh yêu em","Em yêu anh","Би чамд хайртай","Мен сені сүйемін",
+"Мен сени сүйөм","Men seni sevaman","Men seni söýýärin","Ман туро дӯст медорам","Я тебе кохаю",
+"Я цябе кахаю","Volim te","Ljubim te","Te iubesc mult","Szerelmes vagyok beléd",
+"Ek is lief vir jou","Ngiyakuthanda","Ndiyakuthanda","Ninakupenda","Nakupenda",
+"Ina son ka","A hụrụ m gị n’anya","እወድሃለሁ","Waan ku jeclahay","Tiako ianao",
+"Aroha ahau ki a koe","Aloha au iā ʻoe","Ou te alofa ia te oe","Ofa atu","Au domoni iko",
+"Ua here au ia oe","Kuyayki","Rohayhu","Mwen renmen ou","Mi laikim yu",
+"Mi luv yuh","Rwy'n dy garu di","Tá grá agam duit","Tha gaol agam ort","Me az kar",
+"Je t’adore","Ich hab dich lieb","Ich liebe di","Ti amo tanto","T’estimo molt",
+"Maite zaitut","Ti tengu caru","Amu ti","Jeg holder af dig","Ég elska þig mjög",
+"Kocham cię bardzo","Miluji tě moc","Ľúbim ťa veľmi","Volim te puno","Обичам те много",
+"Σ' αγαπώ πολύ","אני אוהב אותך מאוד","أعشقك","我爱你","我愛你",
+"사랑해요","愛しています","Te amo mucho","Je t'aime beaucoup","Ti voglio tanto bene",
+"Eu gosto muito de você","Ik vind je lief","Jag tycker om dig","Jeg er glad i deg","Rakastan sinua paljon",
+"Seni çok seviyorum","Mən səni sevirəm","Te quiero mucho","Mon cœur t'aime","Mi corazón es tuyo"
+];
+
+words.push(...extraWords); 
+
 const heart=document.getElementById("heartWords");
 
-words.forEach((word,i)=>{
-  const span=document.createElement("span");
-  const t=(i/words.length)*Math.PI*2;
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-  const x=16*Math.pow(Math.sin(t),3);
+words.forEach((word, i) => {
+  const span = document.createElement("span");
 
-  const y=
-    13*Math.cos(t)
-    -5*Math.cos(2*t)
-    -2*Math.cos(3*t)
-    -Math.cos(4*t);
+  const t = i * goldenAngle;
+  const radius = Math.sqrt((i + 0.5) / words.length);
 
-  span.textContent=word;
-  span.style.left=(160+x*8.2)+"px";
-  span.style.top=(145-y*6.5)+"px";
+  const x = 16 * Math.pow(Math.sin(t), 3) * radius;
+
+  const y = (
+    13 * Math.cos(t)
+    - 5 * Math.cos(2 * t)
+    - 2 * Math.cos(3 * t)
+    - Math.cos(4 * t)
+  ) * radius;
+
+  span.textContent = word;
+  span.style.left = (160 + x * 8.2 + Math.sin(i * 0.75) * 2.2) + "px";
+  span.style.top = (145 - y * 6.5 + Math.cos(i * 0.6) * 2) + "px";
 
   heart.appendChild(span);
 });
