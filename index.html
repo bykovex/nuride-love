@@ -65,13 +65,26 @@ button{
 button:active{transform:scale(.95)}
 .heart{
   font-size:100px;
-  filter:drop-shadow(0 0 25px #ff174f);
-  animation:beat 1.3s infinite;
+  color:#ff315f;
+  filter:
+    drop-shadow(0 0 10px #ff174f)
+    drop-shadow(0 0 25px #ff174f)
+    drop-shadow(0 0 45px #b00042);
+  animation:luxuryBeat 2s ease-in-out infinite;
   margin-bottom:25px;
 }
-@keyframes beat{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.18)}
+
+@keyframes luxuryBeat{
+  0%,100%{
+    transform:scale(1);
+    filter:drop-shadow(0 0 12px #ff174f);
+  }
+  50%{
+    transform:scale(1.16);
+    filter:
+      drop-shadow(0 0 20px #ff174f)
+      drop-shadow(0 0 50px #ff174f);
+  }
 }
 .particles{
   position:absolute;inset:0;pointer-events:none;
