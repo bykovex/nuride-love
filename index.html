@@ -459,8 +459,8 @@ for(let i=0;i<22;i++){
     antialias: true
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(320, 320);
   container.appendChild(renderer.domElement);
 
   const heartPath = document.createElementNS(
@@ -577,6 +577,18 @@ for (let i = 0; i < particleCount; i++) {
   animate();
 
   window.addEventListener("resize", () => {
+    const observer = new MutationObserver(() => {
+  if (container.closest(".scene").classList.contains("active")) {
+    resizeHeart();
+  }
+});
+
+observer.observe(container.closest(".scene"), {
+  attributes: true,
+  attributeFilter: ["class"]
+});
+
+setTimeout(resizeHeart, 1000);
     const width = container.clientWidth;
     const height = container.clientHeight;
 
