@@ -25,7 +25,18 @@ body{
 }
 .scene.active{
   display:flex;
-  animation:premiumEnter 1.2s cubic-bezier(.16,1,.3,1);
+  animation:
+    premiumEnter 1.2s cubic-bezier(.16,1,.3,1),
+    sceneLight 1.5s ease-out;
+}
+
+@keyframes sceneLight{
+  0%{
+    box-shadow:inset 0 0 100px #ff174f55;
+  }
+  100%{
+    box-shadow:inset 0 0 0 transparent;
+  }
 }
 
 @keyframes premiumEnter{
@@ -47,7 +58,12 @@ body{
 h1{
   font-size:clamp(32px,9vw,55px);
   color:#ff477e;
-  text-shadow:0 0 20px #ff174f;
+  text-shadow:
+  0 0 8px #ff477e,
+  0 0 20px #ff174f,
+  0 0 40px #ff174f,
+  0 0 70px #b00042;
+animation:titleNeon 3s ease-in-out infinite alternate;
   margin-bottom:22px;
 }
 p{
@@ -80,6 +96,10 @@ button:hover{
 
 button:active{
   transform:scale(.94);
+  box-shadow:
+    0 0 25px #ff174f,
+    0 0 55px #ff477e,
+    0 0 90px #b00042;
 }
 
 @keyframes buttonGlow{
@@ -94,6 +114,7 @@ button:active{
     drop-shadow(0 0 25px #ff174f)
     drop-shadow(0 0 45px #b00042);
   margin-bottom:25px;
+  animation:luxuryBeat 2s ease-in-out infinite;
 }
 
 .magicHeart{
@@ -242,7 +263,7 @@ button:active{
 .infinity{
   font-size:140px;color:#ff477e;
   text-shadow:0 0 30px #ff174f;
-  animation:beat 2s infinite;
+  animation:luxuryBeat 2s ease-in-out infinite;
 }
 .progress{
   position:fixed;top:0;left:0;
@@ -345,6 +366,64 @@ button:active{
   .p4{transform:rotate(-9deg) translate(80px,95px)}
 }
 
+/* GLOBAL NEON ROMANTIC BACKGROUND */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%,#ff174f30,transparent 25%),
+    radial-gradient(circle at 80% 65%,#b0004230,transparent 28%),
+    radial-gradient(circle at 50% 90%,#ff477e20,transparent 30%);
+  animation:neonAtmosphere 12s ease-in-out infinite alternate;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 35%,#00000080 100%);
+}
+
+.scene{
+  z-index:1;
+}
+
+@keyframes neonAtmosphere{
+  0%{
+    transform:translate(-3%,-2%) scale(1);
+    filter:hue-rotate(0deg);
+  }
+  50%{
+    transform:translate(3%,2%) scale(1.08);
+    filter:hue-rotate(12deg);
+  }
+  100%{
+    transform:translate(-2%,3%) scale(1.03);
+    filter:hue-rotate(-10deg);
+  }
+} 
+
+@keyframes titleNeon{
+  from{
+    text-shadow:
+      0 0 8px #ff477e,
+      0 0 20px #ff174f,
+      0 0 35px #b00042;
+  }
+  to{
+    text-shadow:
+      0 0 15px #fff,
+      0 0 30px #ff477e,
+      0 0 55px #ff174f,
+      0 0 85px #b00042;
+  }
+}  
   
 </style>
 </head>
@@ -436,6 +515,54 @@ button:active{
 <script>  
 let current=0;
 const scenes=document.querySelectorAll(".scene");
+  // GLOBAL FLOATING ROMANTIC PARTICLES
+
+const romanticLayer = document.createElement("div");
+romanticLayer.id = "romanticParticles";
+document.body.appendChild(romanticLayer);
+
+const romanticStyle = document.createElement("style");
+romanticStyle.textContent = `
+#romanticParticles{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:2;
+}
+
+.romanticParticle{
+  position:absolute;
+  bottom:-50px;
+  color:#ff477e;
+  text-shadow:0 0 10px #ff174f,0 0 25px #ff174f;
+  animation:romanticRise linear infinite;
+}
+
+@keyframes romanticRise{
+  0%{
+    transform:translateY(0) rotate(0deg) scale(.5);
+    opacity:0;
+  }
+  15%{opacity:.85;}
+  80%{opacity:.65;}
+  100%{
+    transform:translateY(-110vh) rotate(240deg) scale(1.3);
+    opacity:0;
+  }
+}`;
+document.head.appendChild(romanticStyle);
+
+for(let i=0;i<24;i++){
+  const particle=document.createElement("span");
+  particle.className="romanticParticle";
+  particle.textContent=["♥","✦","❀","🌸"][Math.floor(Math.random()*4)];
+  particle.style.left=Math.random()*100+"%";
+  particle.style.animationDuration=(8+Math.random()*10)+"s";
+  particle.style.animationDelay=(-Math.random()*15)+"s";
+  particle.style.fontSize=(10+Math.random()*17)+"px";
+  romanticLayer.appendChild(particle);
+}
 
 function next(){
   if(current>=scenes.length-1)return;
