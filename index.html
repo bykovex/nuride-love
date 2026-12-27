@@ -226,10 +226,6 @@ button:active{
 }
 
 .heartWords span{
-  display:none;
-}
-
-.heartWords span{
   position:absolute;
   color:#ffb0c8;
   font-size:8px;
@@ -920,7 +916,7 @@ for(let i=0;i<22;i++){
 
 
 <div class="photoViewer" id="photoViewer" onclick="closePhoto()">
-  <img id="expandedPhoto" src="" alt="Xatirəmiz">
+  <img id="expandedPhoto" src="" alt="Xatirəmiz" onclick="event.stopPropagation()">
   <span>Bağlamaq üçün toxun ♡</span>
 </div>
 
