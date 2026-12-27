@@ -459,12 +459,31 @@ h1{
   box-shadow:none !important;
   outline:none !important;
 }
+
+#goldenKoiScene {
+  display: none;
+  min-height: 100vh;
+  background: #080609;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+#goldenKoiScene h1 {
+  color: #f5d58a;
+  font-size: 27px;
+  margin: 25px 0;
+}
+
+#goldenKoiScene iframe {
+  display: block;
+  width: 100%;
+  height: 75vh;
+  border: none;
+  border-radius: 15px;
+}  
   
 </style>
-</head>
-
-<iframe src="https://creativecodeart.com/embed/cmxw0umee001lbc01ma3qf1d0/card" width="100%" height="800" title="Golden Koi — The Endless Flow · Sumy" style="border:0;border-radius:12px;max-width:100%" allow="fullscreen" loading="lazy"></iframe>
-  
+</head>  
 <body>
 
 <div class="progress" id="progress"></div>
@@ -1013,6 +1032,21 @@ function closePhoto(){
 }
 </script>
   
+<section class="scene" id="goldenKoiScene">
+  <h1>Our Endless Flow 🐟</h1>
+
+  <iframe
+    src="https://creativecodeart.com/embed/cmxw0umee001lbc01ma3qf1d0/card"
+    width="100%"
+    height="800"
+    title="Golden Koi"
+    style="border:0;border-radius:12px;max-width:100%"
+    allow="fullscreen"
+    loading="lazy">
+  </iframe>
+
+  <button onclick="next()">Davam et ❤️</button>
+</section>
   
 </body>
 </html>
